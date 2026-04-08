@@ -5,7 +5,7 @@ interface CardCategoriaProps {
     categoria: Categoria
   }
 
-function CardCategorias({categoria}: Readonly<CardCategoriaProps>) {
+function CardCategorias({categoria}: CardCategoriaProps) {
     return (
         <div className='border flex flex-col rounded-2xl overflow-hidden justify-between'>
             <header className='py-2 px-6 bg-slate-700  text-white font-bold text-2xl'>Categoria</header>

@@ -25,7 +25,7 @@ function Navbar() {
 
                     {/* Menu de navegação desktop/tablet */}
                     <div className='items-center hidden gap-4 py-4 md:flex'>
-                        Produtos
+                        <Link to='/produtos' className='hover:underline'>Produtos</Link>
                         <Link to='/categorias' className='hover:underline'>Categorias</Link>
                         <Link to='/cadcategoria' className='hover:underline'>Cadastrar Categoria</Link>
                         <UserIcon size={32} weight='bold' />

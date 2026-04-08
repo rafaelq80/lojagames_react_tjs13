@@ -1,4 +1,6 @@
-﻿
+﻿import ListaProdutos from "../../components/produtos/listaprodutos/ListaProdutos"
+import ModalProduto from "../../components/produtos/modalproduto/ModalProduto"
+
 function Home() {
 	return (
 		<>
@@ -14,10 +16,7 @@ function Home() {
 
 					<div className="flex justify-around gap-4 w-full">
 						<div className="hidden w-full md:flex md:justify-center md:items-center md:py-8">
-							<div className='rounded text-white 
-                              border-white border-solid border-2 py-2 px-4'>
-                Novo Produto
-							</div>
+							<ModalProduto />
 						</div>
 					</div>
 				</div>
@@ -31,6 +30,8 @@ function Home() {
 				</div>
 			</div>
 		</div>
+
+		<ListaProdutos />
 		</>
 	)
 }

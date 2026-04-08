@@ -7,7 +7,7 @@ function Navbar() {
     return (
         <>
             {/* Navbar fixa no topo, visível em todas as telas */}
-            <div className='fixed top-0 left-0 z-50 flex justify-center w-full py-4 text-white bg-slate-800 md:py-2'>
+            <div className='w-full flex justify-center py-4 text-white bg-slate-800 md:py-2'>
                 <div className="container flex items-center justify-between mx-6 mt-2 text-lg">
                     {/* Logo da loja, sempre visível, redireciona para Home */}
                     <Link to='/home'>
@@ -26,8 +26,8 @@ function Navbar() {
                     {/* Menu de navegação desktop/tablet */}
                     <div className='items-center hidden gap-4 py-4 md:flex'>
                         Produtos
-                        Categorias
-                        Cadastrar Categoria
+                        <Link to='/categorias' className='hover:underline'>Categorias</Link>
+                        <Link to='/cadcategoria' className='hover:underline'>Cadastrar Categoria</Link>
                         <UserIcon size={32} weight='bold' />
                         <ShoppingCartIcon size={32} weight='bold' />
                     </div>

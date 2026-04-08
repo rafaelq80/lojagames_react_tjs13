@@ -2,7 +2,7 @@
 function Home() {
 	return (
 		<>
-			<div className="bg-slate-800 flex justify-center h-[50vh] md:h-[80vh]">
+			<div className="bg-slate-800 flex justify-center h-[50vh] md:h-[70vh]">
 			<div className="container grid grid-cols-1 md:grid-cols-2 text-white">
 				<div className="flex flex-col gap-0 md:gap-1 items-center justify-center py-0 md:py-1">
 					<h2 className="text-3xl md:text-5xl font-bold text-center">

@@ -21,9 +21,6 @@ function FormProduto() {
 
 	const { id } = useParams<{ id: string }>()
 
-	// Detecta se está em uma rota (página completa) ou no modal
-	const isPageView = id !== undefined || window.location.pathname.includes('/produto')
-
 	async function buscarProdutoPorId(id: string) {
 		try {
 			await listar(`/produtos/${id}`, setProduto)
@@ -110,9 +107,7 @@ function FormProduto() {
 	}
 
 	return (
-		<div className={`container flex flex-col items-center justify-center mx-auto my-4 md:my-0 md:h-[81vh] ${
-			isPageView ? 'px-4 py-12 md:py-20 min-h-[60vh]' : 'px-4 py-12'
-		}`}>
+		<div className="container flex flex-col items-center justify-center mx-auto px-4 py-10 min-h-[81vh]">
 			<h1 className="text-3xl md:text-4xl text-center mb-6">
 				{id !== undefined ? "Editar Produto" : "Cadastrar Produto"}
 			</h1>

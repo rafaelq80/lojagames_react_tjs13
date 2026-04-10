@@ -12,11 +12,15 @@ import ListarProdutos from "./components/produtos/listaprodutos/ListaProdutos"
 
 function App() {
 
+  /**
+   * Ajustes na div container
+   */
+
   return (
     <>
     <BrowserRouter>
       <Navbar />
-        <div className="flex flex-col min-h-[70vh] bg-slate-200">
+        <div className="flex-1 w-full min-h-[81vh] pt-20 md:pt-16 bg-slate-200">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />

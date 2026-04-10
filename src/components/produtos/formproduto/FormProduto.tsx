@@ -68,18 +68,13 @@ function FormProduto() {
 
 	function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
 		const { type, value, name } = e.target
-		let valor: string | number = value
 
-		if (["number", "range"].includes(type) || (!isNaN(Number(value)) && value !== "")) {
-			const valorSemZeros = value.replace(/^0+(?!$)/, "") || "0"
-			valor = parseFloat(Number(valorSemZeros).toFixed(2))
-		}
+		const isNumerico = ["number", "range"].includes(type) || (value !== "" && !isNaN(Number(value)))
+		const valor = isNumerico
+			? parseFloat(Number(value.replace(/^0+(?!$)/, "") || "0").toFixed(2))
+			: value
 
-		setProduto({
-			...produto,
-			[name]: valor,
-			categoria: categoria,
-		})
+		setProduto({ ...produto, [name]: valor, categoria })
 	}
 
 	function retornar() {

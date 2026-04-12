@@ -63,9 +63,8 @@ function FormProduto() {
 		})
 	}, [categoria])
 
-		function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
-		
-        const { type, value, name } = e.target
+	function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
+		const { type, value, name } = e.target
 
 		let valor: string | number = value
 
@@ -79,7 +78,7 @@ function FormProduto() {
 			categoria: categoria,
 		})
 	}
-	
+
 	function retornar() {
 		navigate("/produtos")
 	}
@@ -91,7 +90,6 @@ function FormProduto() {
 		if (id !== undefined) {
 			try {
 				await atualizar(`/produtos`, produto, setProduto)
-
 				alert("Produto atualizado com sucesso")
 			} catch (error: any) {
 				alert("Erro ao atualizar o Produto!")
@@ -100,7 +98,6 @@ function FormProduto() {
 		} else {
 			try {
 				await cadastrar(`/produtos`, produto, setProduto)
-
 				alert("Produto cadastrado com sucesso")
 			} catch (error: any) {
 				alert("Erro ao cadastrar o Produto!")
@@ -113,7 +110,7 @@ function FormProduto() {
 	}
 
 	return (
-		<div className="container flex flex-col items-center justify-center mx-auto px-4 py-10 min-h-[81vh]">
+		<div className="w-full flex flex-col items-center justify-center px-4 py-10">
 			<h1 className="text-3xl md:text-4xl text-center mb-6">
 				{id !== undefined ? "Editar Produto" : "Cadastrar Produto"}
 			</h1>
@@ -139,9 +136,7 @@ function FormProduto() {
 				<div className="flex flex-col gap-2">
 					<label htmlFor="preco" className="font-medium">Preço do Produto</label>
 					<input
-						value={
-							produto.preco === 0 || produto.preco === undefined ? "" : produto.preco
-						}
+						value={produto.preco === 0 || produto.preco === undefined ? "" : produto.preco}
 						onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
 						type="number"
 						step=".01"

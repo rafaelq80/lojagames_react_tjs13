@@ -25,26 +25,26 @@ function ListaProdutos() {
 	}, [produtos.length])
 
 	return (
-		<>
-			{isLoading && (
-				<PacmanLoader
-					color="#0D9488"
-					margin={0}
-					size={80}
-					speedMultiplier={2}
-					aria-label="Pacman-loading"
-					className="mx-auto my-28"
-				/>
-			)}
-			<div className="flex justify-center mt-6 md:mt-8">
-				<div className="container flex flex-col m-2 md:my-0">
-					{!isLoading && produtos.length === 0 && (
-						<span className="my-8 text-3xl text-center">
+		<div className="w-full overflow-x-hidden">
+			{isLoading ? (
+				<div className="flex justify-center items-center min-h-[60vh]">
+					<PacmanLoader
+						color="#0D9488"
+						margin={0}
+						size={80}
+						speedMultiplier={2}
+						aria-label="Pacman-loading"
+					/>
+				</div>
+			) : (
+				<div className="w-full px-4 py-6 md:px-8">
+					{produtos.length === 0 && (
+						<span className="block my-8 text-3xl text-center">
 							Nenhum produto foi encontrado
 						</span>
 					)}
 
-					<div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 lg:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-5 mb-4 md:mb-0 p-2 md:p-4">
+					<div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-6 lg:grid-cols-3 xl:grid-cols-5 2xl:grid-cols-5 mb-4">
 						{produtos.map((produto) => (
 							<CardProdutos
 								key={produto.id}
@@ -53,8 +53,8 @@ function ListaProdutos() {
 						))}
 					</div>
 				</div>
-			</div>
-		</>
+			)}
+		</div>
 	)
 }
 

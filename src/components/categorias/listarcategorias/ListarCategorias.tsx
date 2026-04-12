@@ -6,7 +6,6 @@ import CardCategorias from "../cardcategorias/CardCategorias"
 
 function ListarCategorias() {
 	const [isLoading, setIsLoading] = useState(true)
-
 	const [categorias, setCategorias] = useState<Categoria[]>([])
 
 	async function buscarCategorias() {
@@ -19,9 +18,9 @@ function ListarCategorias() {
 	}, [])
 
 	return (
-		<>
-			{isLoading && (
-				<div className="flex justify-center items-center min-h-[calc(100vh-8rem)] w-full overflow-x-hidden">
+		<div className="w-full overflow-x-hidden">
+			{isLoading ? (
+				<div className="flex justify-center items-center min-h-[60vh]">
 					<PacmanLoader
 						color="#0D9488"
 						margin={0}
@@ -30,24 +29,22 @@ function ListarCategorias() {
 						aria-label="Pacman-loading"
 					/>
 				</div>
-			)}
-
-			<div className="flex justify-center w-full overflow-x-hidden">
-				<div className="box-border w-full px-4 py-4 mt-8 mb-4 max-w-8xl sm:px-6 md:px-8 lg:px-12 md:py-6">
-					{!isLoading && categorias.length === 0 && (
+			) : (
+				<div className="w-full px-4 py-6 sm:px-6 md:px-8 lg:px-12">
+					{categorias.length === 0 && (
 						<div className="my-8 text-2xl text-center md:text-3xl text-slate-700 md:my-16">
 							Nenhuma categoria foi encontrada
 						</div>
 					)}
 
-					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6 mb-4 md:mb-0">
+					<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 md:gap-6 mb-4">
 						{categorias.map((categoria) => (
 							<CardCategorias key={categoria.id} categoria={categoria} />
 						))}
 					</div>
 				</div>
-			</div>
-		</>
+			)}
+		</div>
 	)
 }
 

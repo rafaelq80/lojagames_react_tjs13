@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import Footer from "./footer/Footer"
-import Navbar from "./navbar/Navbar"
+import Footer from "./components/footer/Footer"
+import Navbar from "./components/navbar/Navbar"
 import Home from "./pages/home/Home"
 import DeletarCategoria from "./components/categorias/deletarcategorias/DeletarCategoria"
 import FormCategoria from "./components/categorias/formcategoria/FormCategoria"
@@ -12,15 +12,11 @@ import ListarProdutos from "./components/produtos/listaprodutos/ListaProdutos"
 
 function App() {
 
-  /**
-   * Ajustes na div container
-   */
-
   return (
-    <>
     <BrowserRouter>
-      <Navbar />
-        <div className="flex-1 w-full min-h-[81vh] pt-20 md:pt-16 bg-slate-200">
+      <div className="flex flex-col min-h-screen">
+        <Navbar />
+        <main className="flex-1 w-full pt-14 bg-slate-200">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/home" element={<Home />} />
@@ -33,10 +29,10 @@ function App() {
             <Route path="/editarproduto/:id" element={<FormProduto />} />
             <Route path="/deletarproduto/:id" element={<DeletarProduto />} />
           </Routes>
-        </div>
-      <Footer />
+        </main>
+        <Footer />
+      </div>
     </BrowserRouter>
-    </>
   )
 }
 

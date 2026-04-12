@@ -3,70 +3,61 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import SearchForm from "./SearchForm";
 
+
 function Navbar() {
 
     /**
      * Estado local para controlar se o menu mobile está aberto (true) ou fechado (false).
-     * 
-     * Usando useState com boolean é a forma mais simples e direta de representar
-     * dois estados possíveis: aberto/fechado, visível/oculto, ligado/desligado.
-     * O valor inicial é false (menu fechado).
      */
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
-    /**
-     * Abre o menu mobile ao clicar no botão hambúrguer.
-     */
     const openMenu = (): void => {
         setIsMenuOpen(true);
     };
 
-    /**
-     * Fecha o menu mobile. Usado tanto no botão X quanto nos Links de navegação,
-     * garantindo que o menu feche sempre que o usuário navegar para outra página.
-     */
     const closeMenu = (): void => {
         setIsMenuOpen(false);
     };
 
     return (
         <>
-            {/* ── Navbar fixa no topo ── visível em todas as telas ────────────── */}
-            <div className="fixed top-0 left-0 z-50 flex justify-center w-full py-4 text-white bg-slate-800 md:py-2">
-                <div className="container flex items-center justify-between mx-6 mt-2 text-lg">
+            {/* ── Navbar fixa no topo ────────────────────────────────────────── */}
+            <div className="fixed top-0 left-0 z-50 w-full bg-slate-800 text-white">
+                <div className="flex items-center justify-between gap-4 px-4 py-2 w-full">
 
-                    {/* Logo — sempre visível, redireciona para Home */}
-                    <Link to="/home">
+                    {/* Logo */}
+                    <Link to="/home" className="shrink-0">
                         <img
                             src="https://ik.imagekit.io/vzr6ryejm/games/logolg.png"
                             alt="Logo"
-                            className="w-50 md:w-60"
+                            className="w-48 md:w-56"
                         />
                     </Link>
 
-                    {/* Barra de busca — aparece apenas em telas médias/grandes */}
-                    <div className="relative flex items-center justify-center w-2/5 text-black max-md:hidden">
+                    {/* Barra de busca — desktop */}
+                    <div className="hidden md:flex flex-1 max-w-sm text-black">
                         <SearchForm />
                     </div>
 
-                    {/* ── Menu de navegação desktop ────────────────────────────── */}
-                    <div className="items-center hidden gap-4 py-4 md:flex">
-                        <Link to="/produtos" className="hover:underline">Produtos</Link>
-                        <Link to="/categorias" className="hover:underline">Categorias</Link>
-                        <Link to="/cadcategoria" className="hover:underline">Cadastrar Categoria</Link>
+                    {/* ── Menu de navegação desktop ────────────────────────── */}
+                    <nav className="hidden md:flex items-center gap-4 text-lg shrink-0">
+                        <Link to="/produtos" className="hover:underline whitespace-nowrap">Produtos</Link>
+                        <Link to="/categorias" className="hover:underline whitespace-nowrap">Categorias</Link>
+                        <Link to="/cadcategoria" className="hover:underline whitespace-nowrap">Cadastrar Categoria</Link>
 
-                        <UserIcon size={32} weight="bold" />
+                        <Link to="" aria-label="Perfil do usuário">
+                            <UserIcon size={32} weight="bold" />
+                        </Link>
 
-                        {/* Carrinho com badge de quantidade */}
-                        <Link to="" className="relative">
+                        <Link to="" aria-label="Carrinho de compras">
                             <ShoppingCartIcon size={32} weight="bold" />
                         </Link>
-                    </div>
+                    </nav>
 
-                    {/* ── Botão hambúrguer ── apenas em telas pequenas ────────── */}
+                    {/* ── Botão hambúrguer ── apenas em telas pequenas ────── */}
                     {!isMenuOpen && (
                         <button
-                            className="p-2 cursor-pointer md:hidden"
+                            className="p-2 cursor-pointer md:hidden shrink-0"
                             onClick={openMenu}
                             aria-label="Abrir menu"
                         >
@@ -77,17 +68,17 @@ function Navbar() {
                 </div>
             </div>
 
-            {/* ── Menu mobile ── sobrepõe o conteúdo quando aberto ─────────── */}
+            {/* ── Menu mobile ───────────────────────────────────────────────── */}
             {isMenuOpen && (
-                <div className="fixed inset-0 z-50 bg-slate-800/99 md:hidden">
-                    <div className="flex flex-col items-start gap-2 p-6 text-lg text-white">
+                <div className="fixed inset-0 z-50 bg-slate-800 md:hidden overflow-y-auto">
+                    <div className="flex flex-col gap-2 p-6 text-lg text-white">
 
-                        {/* Cabeçalho do menu: logo à esquerda e botão X à direita */}
+                        {/* Cabeçalho: logo + botão X */}
                         <div className="flex items-center justify-between w-full mb-2">
                             <img
                                 src="https://ik.imagekit.io/vzr6ryejm/games/logolg.png"
                                 alt="Logo"
-                                className="w-50"
+                                className="w-48"
                             />
                             <button
                                 type="button"
@@ -100,11 +91,11 @@ function Navbar() {
                         </div>
 
                         {/* Barra de busca mobile */}
-                        <div className="w-full mb-4">
+                        <div className="w-full mb-4 text-black">
                             <SearchForm />
                         </div>
 
-                        {/* Links de navegação — cada um fecha o menu ao ser clicado */}
+                        {/* Links de navegação */}
                         <Link to="/home" onClick={closeMenu} className="w-full py-2 hover:text-gray-300">
                             Home
                         </Link>
@@ -121,13 +112,12 @@ function Navbar() {
                             Cadastrar Categoria
                         </Link>
 
-                        {/* Ícones de usuário e carrinho */}
+                        {/* Ícones */}
                         <div className="flex gap-4 mt-4">
-                            <Link to="" onClick={closeMenu}>
+                            <Link to="" onClick={closeMenu} aria-label="Perfil do usuário">
                                 <UserIcon size={32} weight="bold" />
                             </Link>
-
-                            <Link to="" onClick={closeMenu} className="relative">
+                            <Link to="" onClick={closeMenu} aria-label="Carrinho de compras">
                                 <ShoppingCartIcon size={32} weight="bold" />
                             </Link>
                         </div>

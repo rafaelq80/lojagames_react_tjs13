@@ -1,6 +1,4 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
-import Footer from "./footer/Footer"
-import Navbar from "./navbar/Navbar"
 import Home from "./pages/home/Home"
 import DeletarCategoria from "./components/categorias/deletarcategorias/DeletarCategoria"
 import FormCategoria from "./components/categorias/formcategoria/FormCategoria"
@@ -8,6 +6,8 @@ import ListarCategorias from "./components/categorias/listarcategorias/ListarCat
 import DeletarProduto from "./components/produtos/deletarproduto/DeletarProduto"
 import FormProduto from "./components/produtos/formproduto/FormProduto"
 import ListarProdutos from "./components/produtos/listaprodutos/ListaProdutos"
+import Footer from "./components/footer/Footer"
+import Navbar from "./components/navbar/Navbar"
 
 
 function App() {

@@ -11,10 +11,16 @@ function Navbar() {
      */
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
+    /**
+     * Função para abrir o menu mobile
+     */
     const openMenu = (): void => {
         setIsMenuOpen(true);
     };
 
+    /**
+     * Função para fechar o menu mobile
+     */
     const closeMenu = (): void => {
         setIsMenuOpen(false);
     };

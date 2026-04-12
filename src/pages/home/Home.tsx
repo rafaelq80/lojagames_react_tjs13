@@ -26,7 +26,7 @@ function Home() {
 					<img
 						src="https://ik.imagekit.io/vzr6ryejm/games/home.png?updatedAt=1705970755605"
 						alt="Imagem Página Home"
-						className="w-2/3 md:w-2/3 mx-auto h-52 md:h-80 lg:h-96 object-contain"
+						className="w-2/3 md:w-2/3 mx-auto h-52 md:h-80 lg:h-96 object-contains pt-8"
 					/>
 				</div>
 			</div>
